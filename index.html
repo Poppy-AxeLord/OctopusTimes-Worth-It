@@ -905,6 +905,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
         Your email is used only to send the guide and monthly updates. We never sell your data.
       </div>
+      <div class="privacy-note" style="margin-top:6px;font-size:10px;line-height:1.5;opacity:.6;text-align:center">By submitting you agree we store your email and answers. Ads use a hashed email only. <a href="https://octopustimes-capi.octopustimes.workers.dev/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy Notice</a></div>
     </form>
   </section>
 
@@ -927,7 +928,7 @@
 
 <script>
 /* ============ analytics hook (GA4 / cloud-service ready) ============ */
-const POST_LEAD_ENDPOINT = ""; // TODO: set to your cloud-service / backend lead URL
+const POST_LEAD_ENDPOINT = "https://octopustimes-capi.octopustimes.workers.dev/lead";
 function track(ev, data){
   (window.dataLayer = window.dataLayer || []).push(Object.assign({event:ev, ts:Date.now()}, data));
   console.log('[track]', ev, data);
@@ -1198,8 +1199,10 @@ $('leadForm').addEventListener('submit',e=>{
     tried:A.tried, style:A.style, dependents:A.dependents, format:A.format,
     cost:Object.assign({},A.cost), ts:Date.now()};
   track('p3_lead',payload);
-  // TODO: POST to POST_LEAD_ENDPOINT (or cloud-service) — demo stores locally
   try{ localStorage.setItem('lead_'+Date.now(), JSON.stringify(payload)); }catch(err){}
+  if(POST_LEAD_ENDPOINT){
+    fetch(POST_LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+  }
   $('suEmail').textContent=email;
   confetti(); buzz([20,40,20]);
   setTimeout(()=>goTo('s-success'),500);
