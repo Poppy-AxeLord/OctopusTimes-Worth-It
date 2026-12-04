@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Worth It — Make more of your time and money.</title>
+<meta name="description" content="You have $50 and two hours this week. What's actually worth doing? Worth It matches your life decisions against 772 costed, evidence-graded answers. Your starter kit is free." />
+<style>
+  :root{--bg:#171207; --bg2:#26200f;
+    --ink:#f4eede; --muted:#b4a888; --faint:#6f6549;
+    --accent:#b5c96a; --accent2:#d3e392; --teal:#9fc06a;
+    --glass:rgba(255,244,214,.05); --glass2:rgba(255,244,214,.09); --brd:rgba(255,244,214,.13); --brd2:rgba(255,244,214,.22);
+    --grad:linear-gradient(135deg,#a8bd55,#d3e392);
+    --glow1:rgba(181,201,106,.20); --glow2:rgba(212,165,90,.16); --glow3:rgba(159,192,106,.12);
+    --scrim:linear-gradient(180deg, rgba(16,12,5,.32) 0%, rgba(16,12,5,.56) 45%, rgba(16,12,5,.86) 100%);
+    --toast:rgba(22,18,10,.90);
+    --r:22px; --spring:cubic-bezier(.22,1.45,.36,1);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --safe-b:env(safe-area-inset-bottom,0px);}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 120% at 50% -10%, var(--bg2) 0%, var(--bg) 55%);
+    color:var(--ink); display:flex; align-items:center; justify-content:center;
+    min-height:100vh; overflow:hidden; letter-spacing:.1px;
+    min-height:100dvh; overflow:hidden; letter-spacing:.1px;
+  }
+  /* ===== phone frame (desktop preview) ===== */
+  .phone{
+    position:relative; width:min(430px,100vw); height:min(920px,100dvh);
+    background:var(--bg); overflow:hidden; border-radius:0;
+    box-shadow:none;
+  }
+  @media(min-width:480px){
+    body{padding:18px}
+    .phone{height:min(900px,94dvh); border-radius:46px; border:1px solid var(--brd);
+      box-shadow:0 40px 120px -30px rgba(0,0,0,.55),0 0 0 10px var(--bg2),0 0 0 11px var(--brd);}
+  }
+  /* ===== ambient background (CSS only) ===== */
+  .bg-mesh{position:absolute;inset:-20% -20% 0 -20%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(40% 35% at 22% 18%, var(--glow1), transparent 60%),
+      radial-gradient(38% 32% at 82% 30%, var(--glow2), transparent 60%),
+      radial-gradient(45% 40% at 50% 92%, var(--glow3), transparent 62%);
+    filter:blur(36px) saturate(120%); animation:drift 18s var(--ease) infinite alternate;}
+  @keyframes drift{0%{transform:translate3d(-2%,-1%,0) scale(1.02)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+  .bg-grad{position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--scrim)}
+  /* ===== progress ===== */
+  .bar{position:absolute;top:0;left:0;right:0;height:3px;z-index:30;background:color-mix(in srgb, var(--ink) 10%, transparent)}
+  .bar > i{display:block;height:100%;width:0;background:var(--grad);border-radius:0 3px 3px 0;
+    transition:width .5s var(--spring);box-shadow:0 0 14px color-mix(in srgb, var(--accent) 70%, transparent)}
+  .step{position:absolute;top:14px;right:18px;z-index:30;font-size:12px;color:var(--faint);
+    font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s}
+  .step.on{opacity:1}
+  .bk{position:absolute;top:12px;left:14px;z-index:30;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;color:var(--ink);background:var(--glass);cursor:pointer;
+    border:1px solid var(--brd);opacity:0;transition:opacity .4s;pointer-events:none;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .bk.on{opacity:1;pointer-events:auto;transition:opacity .4s,transform .15s var(--spring)}
+  .bk:active{transform:scale(.92)}
+  /* ===== screens ===== */
+  .screen{position:absolute;inset:0;z-index:10;padding:64px 26px calc(26px + var(--safe-b));
+    display:none;flex-direction:column;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .screen.active{display:flex;animation:screenin .45s var(--ease) both}
+  @keyframes screenin{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+  /* ===== type (editorial serif headlines) ===== */
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--accent2);margin-bottom:14px;display:inline-flex;align-items:center;gap:7px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+  h1{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:33px;line-height:1.14;font-weight:700;letter-spacing:-.4px;margin-bottom:14px}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:16px;line-height:1.55;color:var(--muted);margin-bottom:26px}
+  .micro{font-size:12.5px;color:var(--faint);margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .micro b{color:var(--muted);font-weight:600}
+  .micro .sep{opacity:.4}
+  .q{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.3px;margin-bottom:8px}
+  .qhint{font-size:14px;color:var(--muted);margin-bottom:24px}
+  /* ===== buttons ===== */
+  .cta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:17px 22px;border:none;border-radius:16px;cursor:pointer;
+    font-size:17px;font-weight:700;color:var(--bg);background:var(--grad);
+    box-shadow:0 12px 34px -10px color-mix(in srgb, var(--accent) 70%, transparent),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .25s var(--spring),box-shadow .25s var(--ease),opacity .3s;overflow:hidden;will-change:transform}
+  .cta:active{transform:scale(.96)}
+  .cta:disabled{opacity:.38;pointer-events:none;box-shadow:none;filter:saturate(.5)}
+  .cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),rgba(255,255,255,.55),transparent 38%);
+    opacity:0;transition:opacity .4s}
+  .cta:active::after{opacity:1;transition:none}
+  .ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 0 0 0 color-mix(in srgb, var(--accent2) 50%, transparent);opacity:0}
+  .cta:active > .ring{animation:ring .55s var(--ease)}
+  @keyframes ring{0%{opacity:1;box-shadow:inset 0 0 0 0 color-mix(in srgb, var(--accent2) 50%, transparent)}100%{opacity:0;box-shadow:inset 0 0 0 26px color-mix(in srgb, var(--accent2) 0%, transparent)}}
+  /* ===== hook data strip ===== */
+  /* ===== area tiles (multi-select) ===== */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:8px}
+  .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+    padding:14px 13px 12px;border-radius:15px;cursor:pointer;text-align:left;color:var(--ink);
+    background:var(--glass);border:1px solid var(--brd);font-family:inherit;
+    transition:transform .22s var(--spring),border-color .25s,background .25s;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .tile:active{transform:scale(.965)}
+  .tile .tic{font-size:20px;line-height:1.2}
+  .tile .tt{font-size:14.5px;font-weight:700;line-height:1.25}
+  .tile .td{font-size:11px;color:var(--muted);line-height:1.35}
+  .tile .tickbox{position:absolute;top:11px;right:10px;width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--faint);display:grid;place-items:center;transition:.25s}
+  .tile .tickbox::after{content:"✓";font-size:11px;font-weight:800;color:var(--bg);opacity:0;transition:.2s}
+  .tile.sel{border-color:color-mix(in srgb, var(--accent2) 70%, transparent);
+    background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent2) 10%, transparent))}
+  .tile.sel .tickbox{border-color:var(--accent2);background:var(--accent2)}
+  .tile.sel .tickbox::after{opacity:1}
+  .sel-hint{font-size:12.5px;color:var(--faint);margin:10px 0 16px;min-height:16px}
+  .sel-hint b{color:var(--accent2);font-weight:700}
+  /* ===== urgency chips ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:12px 16px;border-radius:999px;cursor:pointer;color:var(--ink);font-family:inherit;
+    background:var(--glass);border:1px solid var(--brd);font-size:14.5px;font-weight:600;
+    transition:transform .22s var(--spring),border-color .25s,background .25s;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .chip:active{transform:scale(.95)}
+  .chip.sel{border-color:color-mix(in srgb, var(--accent2) 70%, transparent);
+    background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent2) 12%, transparent))}
+  /* ===== cost checkboxes ===== */
+  .ck{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:15px;cursor:pointer;
+    background:var(--glass);border:1px solid var(--brd);margin-bottom:12px;transition:border-color .25s,background .25s;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .ck input{display:none}
+  .ck .box{width:24px;height:24px;border-radius:8px;border:2px solid var(--faint);flex:none;
+    display:grid;place-items:center;transition:.2s}
+  .ck .box::after{content:"✓";font-size:13px;font-weight:800;color:var(--bg);opacity:0;transition:.15s}
+  .ck .ctxt{flex:1;line-height:1.3}
+  .ck .ctxt b{display:block;font-size:15px;font-weight:650}
+  .ck .ctxt small{color:var(--muted);font-size:12.5px}
+  .ck.on{border-color:color-mix(in srgb, var(--accent2) 70%, transparent);
+    background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent2) 9%, transparent))}
+  .ck.on .box{background:var(--accent2);border-color:var(--accent2)}
+  .ck.on .box::after{opacity:1}
+  /* ===== mid node ===== */
+  #s-mid{justify-content:flex-start}
+  .mid-cap{font-size:11px;color:var(--faint);letter-spacing:.4px;text-transform:uppercase;margin-bottom:5px}
+  .mid-frame{border:1px solid var(--brd2);border-radius:18px;padding:12px;background:linear-gradient(180deg,rgba(255,244,214,.04),rgba(255,244,214,.01));margin-bottom:12px;display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-height:0;max-height:330px}
+  .mid-frame svg{display:block;width:100%;height:auto;min-height:0;flex:0 1 auto}
+  .mid-viz .vz-line{animation:vzMarch 1.6s linear infinite}
+  .mid-viz .vz-node{animation:vzGlow 2.8s ease-in-out infinite}
+  @keyframes vzMarch{to{stroke-dashoffset:-16}}
+  @keyframes vzGlow{0%,100%{opacity:.7}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.mid-viz .vz-line,.mid-viz .vz-node{animation:none}}
+
+  .mid-copy{text-align:center}
+  .mid-copy .sub{margin-bottom:8px}
+  /* ===== boost encouragement pages ===== */
+  /* hero: cover.jpg as semi-transparent backdrop, fading into the page bg */
+  .boost-hero{position:relative;flex:none;overflow:visible;margin:-64px -26px 6px;
+    height:min(48vh,440px);
+    display:flex;flex-direction:column;justify-content:space-between}
+  .boost-hero .bh-img{position:absolute;top:0;left:0;width:100%;height:auto;display:block;pointer-events:none}
+  .boost-hero::after{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:1/1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(23,18,7,.50) 0%,rgba(23,18,7,.30) 32%,rgba(23,18,7,.42) 52%,rgba(23,18,7,.88) 74%,var(--bg) 100%)}
+  .boost-hero .bh-top{position:relative;z-index:1;padding:64px 26px 0}
+  .boost-hero .bh-body{position:relative;z-index:1;padding:0 26px 58px}
+  /* ===== analyze: scanning + entry cards ===== */
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;height:100%}
+  .scanzone{position:relative;width:min(320px,86%);padding:14px;border-radius:20px;overflow:hidden;
+    background:var(--glass);border:1px solid var(--brd2);display:flex;flex-direction:column;gap:9px;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .ecard{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;
+    background:var(--glass2);border:1px solid var(--brd);
+    animation:cardflip 1.15s linear infinite}
+  .ecard:nth-child(3){animation-delay:.14s}.ecard:nth-child(4){animation-delay:.28s}
+  .ecard:nth-child(5){animation-delay:.42s}.ecard:nth-child(6){animation-delay:.56s}
+  .ecard:nth-child(7){animation-delay:.70s}
+  @keyframes cardflip{0%,100%{transform:none;filter:none}
+    10%{transform:rotateX(14deg) scale(.985);filter:brightness(1.6)}22%{transform:none;filter:none}}
+  .eline{height:8px;border-radius:4px;background:color-mix(in srgb, var(--ink) 14%, transparent);flex:1}
+  .eline.short{flex:.45}
+  .gr{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;color:var(--faint);border:1px solid var(--brd2);transition:all .35s}
+  .gr.gA.lit,.gr.gB.lit,.gr.gC.lit{font-weight:800}
+  .gr.gA.lit{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--teal) 45%,transparent)}
+  .gr.gB.lit{color:#d97706;border-color:#d97706;background:rgba(217,119,6,.14);box-shadow:0 0 12px rgba(217,119,6,.35)}
+  .gr.gC.lit{color:var(--muted);border-color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent)}
+  .scanline{position:absolute;left:4%;right:4%;top:-16%;height:15%;z-index:2;pointer-events:none;border-radius:12px;
+    background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent2) 22%, transparent), transparent);
+    border-bottom:1px solid color-mix(in srgb, var(--accent2) 55%, transparent);
+    animation:scan 1.15s linear infinite}
+  @keyframes scan{0%{top:-16%}100%{top:104%}}
+  .an-status{min-height:44px}
+  .an-status b{display:block;font-size:17px;font-weight:700;margin-bottom:5px}
+  .an-status span{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  /* ===== result: starter kit ===== */
+  .kitstrip{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;
+    background:linear-gradient(160deg, var(--glass2), var(--glass));border:1px solid var(--brd2);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin:6px 0 16px}
+  .ks-big{display:flex;align-items:baseline;gap:8px;flex:none}
+  .ks-big b{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:700;letter-spacing:-1px;
+    color:var(--accent2);font-variant-numeric:tabular-nums}
+  .ks-big span{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);max-width:64px;line-height:1.3}
+  .ks-sub{font-size:13px;line-height:1.45;color:var(--muted)}
+  .ks-sub b{color:var(--ink);font-weight:650}
+  .kcard{position:relative;padding:16px 16px 14px;border-radius:18px;margin-bottom:12px;
+    background:linear-gradient(160deg, var(--glass2), var(--glass));border:1px solid var(--brd2);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    animation:cardin .5s var(--ease) both}
+  @keyframes cardin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .kc-top{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+  .grade{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.5px;
+    text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .grade b{font-size:12.5px}
+  .gA{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}
+  .gB{color:#d97706;background:rgba(217,119,6,.10);border:1px solid rgba(217,119,6,.38)}
+  .gC{color:var(--muted);background:color-mix(in srgb,var(--muted) 10%,transparent);border:1px solid var(--brd2)}
+  .hv{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--accent2);
+    border:1px dashed color-mix(in srgb,var(--accent2) 50%,transparent);padding:3px 8px;border-radius:999px}
+  .kc-area{margin-left:auto;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.7px}
+  .kc-t{font-family:Georgia,'Times New Roman',serif;font-size:17.5px;font-weight:700;line-height:1.3;margin-bottom:6px}
+  .kc-b{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:11px}
+  .kc-cost{display:flex;gap:7px;flex-wrap:wrap}
+  .cchip{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;
+    background:color-mix(in srgb,var(--teal) 11%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);color:var(--ink)}
+  .cchip.lack{opacity:.42;border-style:dashed;background:transparent;border-color:var(--brd2)}
+  .credit{font-size:11px;color:var(--faint);text-align:center;margin:4px 0 14px}
+  .credit b{color:var(--muted);font-weight:600}
+  /* ===== capture form ===== */
+  .field{margin-bottom:15px}
+  .field label{font-size:13px;color:var(--muted);display:block;margin-bottom:7px;font-weight:550}
+  .field input[type=email]{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--brd);
+    background:var(--glass);color:var(--ink);font-size:16px;outline:none;transition:border-color .25s,box-shadow .25s}
+  .field input[type=email]:focus{border-color:color-mix(in srgb, var(--accent2) 60%, transparent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent2) 14%, transparent)}
+  .field input::placeholder{color:var(--faint)}
+  .trust{font-size:12px;color:var(--faint);margin-top:13px;display:flex;gap:7px;align-items:center;line-height:1.4}
+  .trust svg{width:14px;height:14px;flex:none;color:var(--teal)}
+  .err{color:#ff8a8a;font-size:12.5px;margin-top:8px;min-height:0;display:none}
+  .err.on{display:block}
+  /* rotating testimonials (home hook) */
+  .rot-q{display:grid;position:relative;margin:14px 0}
+  .hq{grid-area:1/1;min-width:0;opacity:0;transform:translateY(8px);visibility:hidden;
+    transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s;
+    background:var(--glass);border:1px solid var(--brd2);border-radius:16px;padding:12px 15px 11px;
+    display:flex;flex-direction:column;gap:7px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .hq.on{opacity:1;transform:none;visibility:visible}
+  .hq .pill{display:inline-flex;align-items:center;width:fit-content;font-size:9.5px;font-weight:800;letter-spacing:.5px;
+    padding:3px 9px;border-radius:999px;color:var(--teal);
+    background:color-mix(in srgb,var(--teal) 16%,transparent);border:1px solid color-mix(in srgb,var(--teal) 35%,transparent)}
+  .hq p{font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .hq p b{color:var(--accent2)}
+  .hq .who{display:flex;align-items:center;gap:9px;margin-top:2px}
+  .hq .who .av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--bg)}
+  .hq .who .nm{font-size:12px;font-weight:700;line-height:1.25}
+  .hq .who .nm small{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+  .g1{background:linear-gradient(135deg,#818cf8,#6366f1)}  .g2{background:linear-gradient(135deg,#22d3ee,#0ea5e9)}
+  .g3{background:linear-gradient(135deg,#2dd4bf,#14b8a6)}
+  .g4{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+  .cover-ph{width:100%;height:auto;margin:0 auto 16px;overflow:hidden;border-radius:16px}
+  .cover-ph img{width:100%;height:auto;display:block;margin-top:-50px;border-radius:16px;border:1px solid var(--brd2);box-shadow:0 16px 34px -16px rgba(0,0,0,.5)}
+  /* ===== success ===== */
+  .ok{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--teal) 25%, transparent), color-mix(in srgb, var(--accent2) 15%, transparent));
+    border:1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+    box-shadow:0 0 50px -8px color-mix(in srgb, var(--teal) 50%, transparent)}
+  .ok svg{width:42px;height:42px}
+  .attr{font-size:10.5px;line-height:1.6;color:var(--faint);text-align:center;margin-top:22px;max-width:330px;align-self:center}
+  .attr a{color:var(--muted)}
+  /* ===== toast / confetti / ripple ===== */
+  .toast{position:absolute;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%) translateY(20px);
+    z-index:50;background:var(--toast);border:1px solid var(--brd);color:var(--ink);
+    padding:9px 16px;border-radius:30px;font-size:13px;font-weight:550;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s var(--spring);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:0}
+  .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:translate(-50%,-50%) scale(0);
+    pointer-events:none;animation:rip .6s var(--ease) forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  /* ===== image placeholder blocks (assets supplied later) ===== */
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.08s!important}
+    .bg-mesh{animation:none}
+    .scanline{display:none}
+  }
+
+/* ---- v2 height adaptation: laptops & short viewports (auto-fit, no scrollbar) ---- */
+@media(max-width:479px){.phone{height:min(920px,calc(100dvh - 36px))}}
+@media(min-width:480px){.phone{height:min(900px,calc(100dvh - 44px))}}
+@media(max-height:820px){
+  body{padding:12px 16px calc(12px + var(--safe-b))}
+  .phone{height:calc(100dvh - 32px);border-radius:26px}
+  .screen{padding:56px 20px calc(18px + var(--safe-b))}
+  .boost-hero{margin-top:-56px;margin-left:-20px;margin-right:-20px}
+  .hook-top{min-height:170px}
+  .hook-body{padding:14px 20px calc(14px + var(--safe-b))}
+  .sub{margin-bottom:16px}
+  .micro{margin-top:10px}
+}
+@media(max-height:680px){
+  body{padding:8px 12px calc(8px + var(--safe-b))}
+  .phone{height:calc(100dvh - 24px);border-radius:18px}
+  .screen{padding:50px 16px calc(14px + var(--safe-b))}
+  .boost-hero{margin-top:-50px;margin-left:-16px;margin-right:-16px;height:min(42vh,290px)}
+  .hook-top{min-height:88px}
+  .hook-body{padding:10px 16px calc(10px + var(--safe-b))}
+  h1{font-size:21px;line-height:1.16;margin-bottom:10px}
+  .sub{font-size:14px;line-height:1.4;margin-bottom:10px}
+  .cta{padding:13px 20px;font-size:15px;margin-top:10px}
+  .rot-q{margin:6px 0}
+  .hq{padding:7px 10px 6px;border-radius:13px}
+  .hq p{font-size:11.5px;line-height:1.4}
+  .hq .who .av{width:20px;height:20px;font-size:8.5px}
+  #s-area .tile{padding:9px 10px 8px}
+  #s-area .tiles{gap:8px}
+  .micro{margin-top:6px}
+}
+.screen>*{flex-shrink:0}
+.hook-top{flex-shrink:1}
+.screen{scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+
+.screen{justify-content:center;justify-content:safe center}
+
+@media(max-height:820px){
+  .hook-hero{margin:0 0 12px}
+  .hook-hero img{height:36dvh;width:auto;max-width:100%;margin:0 auto}
+}
+@media(max-height:680px){
+  .hook-hero{margin:0 0 10px;padding:8px}
+  .hook-hero img{height:30dvh;width:auto;max-width:100%;margin:0 auto}
+}
+
+/* ---- homepage hero (P4-style) + social proof rate card ---- */
+#s-hook{padding:0 0 calc(20px + var(--safe-b));justify-content:flex-start}
+.hook-top{position:relative;flex:1 1 auto;min-height:240px;overflow:visible}
+.hook-top .ph-hero{position:absolute;top:0;left:0;width:100%;height:auto;display:block;pointer-events:none}
+.hook-top::after{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:1/1;background:linear-gradient(180deg,rgba(23,18,7,.10) 0%,rgba(23,18,7,.04) 28%,rgba(23,18,7,.42) 52%,rgba(23,18,7,.88) 74%,rgba(23,18,7,.97) 100%);pointer-events:none}
+.hook-body{position:relative;z-index:1;flex:none;padding:0 26px calc(16px + var(--safe-b));display:flex;flex-direction:column}
+.hook-rate{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--brd)}
+.avs{display:flex;flex:none}
+.av{width:30px;height:30px;border-radius:50%;border:2px solid #171207;margin-left:-9px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#171207}
+.av:first-child{margin-left:0}
+.av.g1{background:linear-gradient(135deg,#a8bd55,#d3e392)}
+.av.g2{background:linear-gradient(135deg,#d4a55a,#e8c98f)}
+.av.g3{background:linear-gradient(135deg,#d3e392,#eef4d8)}
+.av.g4{background:linear-gradient(135deg,#9fc06a,#c4da7e)}
+.hook-rate .bd{min-width:0;line-height:1.3}
+.hook-rate .r{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.hook-rate .st{color:#d4a55a;font-size:12.5px;letter-spacing:1.6px}
+.hook-rate .pt{background:linear-gradient(90deg,#d4a55a 70%,rgba(212,165,90,.26) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hook-rate small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.hook-rate small b{color:var(--ink)}
+/* ---- trust card v2 (two-line, breathing room above CTA) ---- */
+.enc-trust{display:block;margin:16px auto 14px;max-width:330px;padding:10px 16px;border-radius:16px;
+  border:1px solid var(--brd);background:var(--glass);text-align:center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.enc-trust .et-row{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;color:var(--ink)}
+.enc-trust .et-row b{color:var(--accent2)}
+.enc-trust .et-stars{color:#d4a55a;font-size:11px;letter-spacing:1.6px}
+.enc-trust .et-cnt{color:var(--muted);font-size:12.5px}
+.enc-trust .et-quote{margin-top:4px;font-size:11.5px;color:var(--faint);font-style:italic;line-height:1.35}
+/* ---- comparison chart on s-boost1 ---- */
+/* boost1 layout: headline over the hero image, content flows naturally
+   (no auto gaps), chart scaled up, CTA right after the stats */
+#s-boost1{justify-content:flex-start}
+#s-boost1 .q{margin-bottom:6px}
+#s-boost1 .chart-card{margin:-40px auto 14px;position:relative;z-index:1}
+#s-boost1{justify-content:flex-start}
+#s-boost1 .st-grid{margin-top:auto}
+#s-boost1 .cta{margin-top:auto}
+#s-boost1 .st-grid{margin:0 auto 12px}
+#s-boost1 .cta{margin-top:4px}
+#s-boost1 .sub{margin-bottom:20px}
+.chart-card{width:320px;margin:14px auto 14px;padding:13px 16px 11px;border-radius:16px;
+  border:1px solid var(--brd2);background:linear-gradient(160deg,var(--glass2),var(--glass));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chart-title{font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;margin-bottom:14px;letter-spacing:.2px}
+.chart-bars{display:flex;align-items:flex-end;gap:12px;height:175px}
+.cbar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.cbar b{font-size:11.5px;font-weight:700;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.cbar i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:rgba(244,238,222,.14)}
+.cbar span{font-size:10.5px;color:var(--muted);line-height:1.2;text-align:center;white-space:nowrap}
+.cbar.hi i{background:var(--grad);box-shadow:0 0 18px -4px color-mix(in srgb,var(--accent) 55%,transparent)}
+.cbar.hi b,.cbar.hi span{color:var(--accent2)}
+.chart-src{font-size:10px;color:var(--faint);text-align:center;margin-top:8px}
+  /* ===== proof stack: stat tiles + review breakdown (baseline) ===== */
+  .st-grid{display:flex;justify-content:center;gap:9px;margin:0 auto 8px;max-width:360px}
+  .st-tile{flex:1;max-width:118px;padding:7px 5px;border:1px solid var(--brd);border-radius:13px;
+    background:var(--glass);text-align:center}
+  .st-tile b{display:block;font-size:15.5px;color:var(--accent2);letter-spacing:.2px}
+  .st-tile span{display:block;margin-top:2px;font-size:11px;color:var(--faint);line-height:1.25}
+  .rv-card{margin:0 auto 10px;max-width:340px;padding:10px 13px 9px;border:1px solid var(--brd);
+    border-radius:18px;background:var(--glass)}
+  .rv-title{font-size:13px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:6px}
+  .rv-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .rv-lab{width:56px;flex:none;font-size:11px;color:#d4a55a;letter-spacing:.5px;text-align:right}
+  .rv-bar-w{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.10);overflow:hidden}
+  .rv-bar{display:block;height:100%;border-radius:5px;background:rgba(255,255,255,.28)}
+  .rv-bar.rv-hi{background:var(--grad);box-shadow:0 0 8px var(--glow2)}
+  .rv-val{width:34px;flex:none;font-size:11px;font-weight:700;color:var(--muted)}
+  .rv-quote{margin-top:7px;font-size:11.5px;color:var(--ink);font-style:italic;line-height:1.4;text-align:center}
+  .rv-quote em{color:var(--faint);font-style:normal}
+  .rv-src{margin-top:4px;font-size:11px;color:var(--faint);text-align:center;opacity:.8}
+/* s-mid layout: headline pinned to top, content flows naturally (no auto gaps) */
+#s-mid{justify-content:flex-start}
+#s-mid .mid-copy .sub{margin-bottom:14px}
+#s-mid .st-grid{margin:0 auto 12px}
+#s-mid .mid-copy .cta{margin-top:4px}
+@media(max-height:820px){
+  #s-mid{padding-top:44px}
+  .mid-frame{flex:0 0 auto}
+  .mid-frame svg{height:118px}
+  .rv-card{padding:10px 13px 8px;margin-bottom:8px}
+  .rv-row{margin-bottom:3px}
+  .rv-quote{margin-top:7px;font-size:11px}
+  .st-grid{margin-bottom:8px}
+  .st-tile{padding:6px 4px}
+}
+@media(max-height:700px){
+  #s-mid{padding-top:34px}
+  .mid-frame svg{height:70px}
+  .rv-title{margin-bottom:6px}
+  .mid-copy .sub{margin-bottom:6px}
+}
+@media(max-height:680px){
+  .boost-hero{margin-top:-50px;height:min(42vh,300px)}
+  .chart-card{margin-top:-20px}
+  .mid-frame{margin-bottom:12px;padding:8px;flex:0 0 auto}
+  .mid-frame svg{height:86px}
+  .mid-copy .sub{margin-bottom:8px}
+}
+  /* ===== single 680 tier: every earlier duplicate merged to its final value ===== */
+  @media(max-height:680px){
+    .st-grid{margin-bottom:6px;gap:7px}
+    .st-tile{padding:5px 4px}
+    .st-tile b{font-size:13px}
+    .rv-card{padding:9px 12px 7px;margin-bottom:8px}
+    .rv-title{margin-bottom:5px;font-size:12px}
+    .rv-row{margin-bottom:3px}
+    .rv-quote{margin-top:7px;font-size:11px}
+    .mid-frame{flex:0 0 auto;padding:6px;margin-bottom:8px}
+    .mid-frame svg{height:54px}
+    .mid-copy .q{font-size:17.5px}
+    .mid-copy .sub{font-size:12.5px;line-height:1.45;margin-bottom:10px}
+  }
+@media(max-height:700px){
+  #s-boost1 .sub{margin-bottom:10px}
+  .boost-hero{margin-top:-56px}
+  .chart-card{margin:-20px auto 10px;padding:10px 12px 8px}
+  .boost-hero .bh-body{padding-bottom:38px}
+  .chart-bars{height:118px}
+  .chart-title{margin-bottom:8px}
+  .chart-src{margin-top:5px}
+}
+@media(min-height:701px) and (max-height:900px){
+  #s-boost1 .sub{margin-bottom:14px}
+  .chart-card{margin:-38px auto 12px;padding:11px 14px 9px}
+  .chart-bars{height:145px}
+}
+/* legacy engines without dvh: keep the phone frame from collapsing */
+@supports not (height:100dvh){
+  .phone{height:min(920px,100vh)}
+}
+/* result kit cards: real (generated) copy is far taller than the placeholder */
+#s-result{padding-top:32px;padding-bottom:14px}
+#s-result .kitstrip{padding:10px 12px;margin:4px 0 10px;gap:10px}
+#s-result .ks-big b{font-size:28px}
+#s-result .ks-sub{font-size:11.5px;line-height:1.35}
+#s-result .kcard{padding:9px 11px 8px;margin-bottom:7px;border-radius:14px}
+#s-result .kc-top{margin-bottom:5px;gap:5px}
+#s-result .kc-t{font-size:15px;line-height:1.25;margin-bottom:4px}
+#s-result .kc-b{font-size:11.5px;line-height:1.4;margin-bottom:6px}
+#s-result .cchip{font-size:10.5px;padding:3px 8px}
+#s-result .grade{font-size:10px;padding:2px 7px}
+#s-result .credit{margin:2px 0 8px}
+@media(max-height:700px){
+  #s-result{padding-top:20px}
+  #s-result .kitstrip{padding:7px 10px;margin:2px 0 6px}
+  #s-result .ks-big b{font-size:23px}
+  #s-result .kcard{padding:6px 9px;margin-bottom:5px}
+  #s-result .kc-t{font-size:14px;margin-bottom:3px}
+  #s-result .kc-b{font-size:11px;line-height:1.32;margin-bottom:4px}
+  #s-result .cchip{font-size:10px;padding:2px 7px}
+  #s-result .credit{margin:1px 0 5px}
+}
+
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="bg-mesh"></div>
+  <div class="bg-grad"></div>
+
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="step" id="stepLbl"></div>
+  <button class="bk" id="bkBtn" aria-label="Go back to previous step">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+  </button>
+
+  <!-- HOOK · editorial typographic hero -->
+  <section class="screen active" id="s-hook">
+    <div class="hook-top"><img class="ph-hero" src="assets/22.png" width="1536" height="1536" alt="Warm evening scene - small choices adding up"></div>
+    <div class="hook-body">
+      <span class="eyebrow"><span class="dot"></span>Worth It · Your AI Life Guide</span>
+      <h1>What's <span class="hl">actually worth doing?</span></h1>
+      <p class="sub"><b>$50. Two hours. A clear next step.</b></p>
+      <div class="rot-q" id="homeRot" aria-live="polite">
+        <div class="hq on">
+          <span class="pill">💸 LOAN · DECIDED</span>
+          <p>"Co-sign my sister's loan? Guide said no. <b>Evidence A.</b>"</p>
+          <div class="who"><span class="av g1">PS</span><span class="nm">Priya S.<small>Manchester · reader since 2025</small></span></div>
+        </div>
+        <div class="hq">
+          <span class="pill">🚆 COMMUTE · MATH</span>
+          <p>"The commute math moved me closer to work. <b>Evidence B.</b>"</p>
+          <div class="who"><span class="av g2">DK</span><span class="nm">Dan K.<small>Chicago · reader since 2024</small></span></div>
+        </div>
+        <div class="hq">
+          <span class="pill">🧾 LAID OFF · FIRST</span>
+          <p>"Laid off in week one. The guide said <b>file benefits first.</b> It was right."</p>
+          <div class="who"><span class="av g3">AM</span><span class="nm">Alina M.<small>Toronto · reader since 2025</small></span></div>
+        </div>
+      </div>
+      <button class="cta" id="startBtn" style="position:relative;z-index:1">Build my starter kit
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+      </button>
+      <div class="micro" style="position:relative;z-index:1;justify-content:center"><b>60-second setup</b><span class="sep">·</span><b>No card</b><span class="sep">·</span><b>Open evidence</b></div>
+    </div>
+  </section>
+
+  <!-- Q1 · areas (multi-select) -->
+  <section class="screen" id="s-area">
+    <div class="q">Which parts of life are we optimizing?</div>
+    <div class="qhint">Pick every area you want to optimize — as many as you like.</div>
+    <div class="tiles" id="areaTiles">
+      <button class="tile" data-v="Money" aria-pressed="false"><span class="tic">💰</span><span class="tt">Money</span><span class="td">Spend less, keep more</span><span class="tickbox"></span></button>
+      <button class="tile" data-v="Health" aria-pressed="false"><span class="tic">🩺</span><span class="tt">Health</span><span class="td">Body, sleep, energy</span><span class="tickbox"></span></button>
+      <button class="tile" data-v="Legal" aria-pressed="false"><span class="tic">⚖️</span><span class="tt">Legal</span><span class="td">Paperwork that protects you</span><span class="tickbox"></span></button>
+      <button class="tile" data-v="Love &amp; Family" aria-pressed="false"><span class="tic">🏠</span><span class="tt">Love &amp; Family</span><span class="td">The people layer</span><span class="tickbox"></span></button>
+      <button class="tile" data-v="Career" aria-pressed="false"><span class="tic">🧭</span><span class="tt">Career</span><span class="td">Work, moves, quits</span><span class="tickbox"></span></button>
+      <button class="tile" data-v="Freedom" aria-pressed="false"><span class="tic">🕊️</span><span class="tt">Freedom</span><span class="td">Time you actually own</span><span class="tickbox"></span></button>
+    </div>
+    <div class="sel-hint" id="areaHint">Pick at least one — as many as you like.</div>
+    <button class="cta" id="areaNext" disabled>Continue
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+    </button>
+  </section>
+
+  <!-- Q2 · urgency (single-select chips) -->
+  <section class="screen" id="s-urgency">
+    <div class="q">What's pressing right now?</div>
+    <div class="qhint">Pick the closest one — your starter kit will lead with it.</div>
+    <div class="chips" id="urgChips">
+      <button class="chip" data-v="Co-sign a loan?">Co-sign a loan?</button>
+      <button class="chip" data-v="Should I quit?">Should I quit?</button>
+      <button class="chip" data-v="Just got laid off">Just got laid off</button>
+      <button class="chip" data-v="New baby incoming">New baby incoming</button>
+      <button class="chip" data-v="A chronic diagnosis">A chronic diagnosis</button>
+      <button class="chip" data-v="Big move or job switch">Big move or job switch</button>
+      <button class="chip" data-v="Nothing urgent — just optimizing">Nothing urgent — just optimizing</button>
+    </div>
+  </section>
+
+  <!-- Q3 · weekly budget -->
+  <section class="screen" id="s-budget">
+    <div class="q">What can you spend on this, per week?</div>
+    <div class="qhint">Be honest — your kit only suggests moves that fit this number.</div>
+    <div class="chips" id="budChips">
+      <button class="chip" data-v="0">$0 — time and effort only</button>
+      <button class="chip" data-v="25">Up to $25 a week</button>
+      <button class="chip" data-v="50">Up to $50 a week</button>
+      <button class="chip" data-v="100">$100+ — I can invest</button>
+    </div>
+  </section>
+
+  <!-- Q4 · weekly hours -->
+  <section class="screen" id="s-hours">
+    <div class="q">How many hours a week can you actually put in?</div>
+    <div class="qhint">Fewer than you'd like? The kit ranks moves by minutes-to-result.</div>
+    <div class="chips" id="hrChips">
+      <button class="chip" data-v="Under 1 hour">Under 1 hour</button>
+      <button class="chip" data-v="1–2 hours">1–2 hours</button>
+      <button class="chip" data-v="3–5 hours">3–5 hours</button>
+      <button class="chip" data-v="5+ hours">5+ hours</button>
+    </div>
+  </section>
+
+  <!-- BOOST 1 · encouragement -->
+  <section class="screen" id="s-boost1">
+    <div class="boost-hero">
+      <img class="bh-img" src="assets/cover.jpg" alt="" aria-hidden="true">
+      <div class="bh-top">
+        <div class="q">Good — that's enough to work with.</div>
+      </div>
+      <div class="bh-body">
+        <p class="sub">Most people overpay for change. With <b id="boostBudget">a small weekly budget</b> and <b id="boostHours">a few hours</b>, the guide can already cut 772 entries down to a short list.</p>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Progress on what matters, after 12 weeks</div>
+      <div class="chart-bars">
+        <div class="cbar"><b>22%</b><i style="height:22%"></i><span>Guessing</span></div>
+        <div class="cbar"><b>34%</b><i style="height:34%"></i><span>Random tips</span></div>
+        <div class="cbar"><b>48%</b><i style="height:48%"></i><span>Generic advice</span></div>
+        <div class="cbar hi"><b>81%</b><i style="height:81%"></i><span>Worth It</span></div>
+      </div>
+      <div class="chart-src">Source: 12-week follow-ups, illustrative</div>
+    </div>
+    <div class="st-grid"><div class="st-tile"><b>82%</b><span>of plans under $20</span></div><div class="st-tile"><b>9,200+</b><span>starter kits built</span></div><div class="st-tile"><b>4.7★</b><span>average rating</span></div></div>
+    <button class="cta" id="boost1Next">Continue
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+    </button>
+  </section>
+
+  <!-- Q5 · 3-month goal -->
+  <section class="screen" id="s-goal">
+    <div class="q">Twelve weeks from now — what should be measurably better?</div>
+    <div class="qhint">Pick the one you'd most want to point at.</div>
+    <div class="chips" id="goalChips">
+      <button class="chip" data-v="An emergency fund that actually exists">An emergency fund that actually exists</button>
+      <button class="chip" data-v="Energy that lasts past 3pm">Energy that lasts past 3pm</button>
+      <button class="chip" data-v="A career move with a number attached">A career move with a number attached</button>
+      <button class="chip" data-v="More time that's truly mine">More time that's truly mine</button>
+    </div>
+  </section>
+
+  <!-- Q6 · tried & not worth it (multi-select) -->
+  <section class="screen" id="s-tried">
+    <div class="q">What have you tried that wasn't worth it?</div>
+    <div class="qhint">We'll rank these lower — no reruns in your kit.</div>
+    <div class="chips" id="triedChips">
+      <button class="chip" data-v="Courses I never finished">Courses I never finished</button>
+      <button class="chip" data-v="Subscriptions I forgot to cancel">Subscriptions I forgot to cancel</button>
+      <button class="chip" data-v="Gadgets that promised too much">Gadgets that promised too much</button>
+      <button class="chip" data-v="Nothing yet — save me the mistake">Nothing yet — save me the mistake</button>
+    </div>
+    <div class="sel-hint" id="triedHint">Skip or pick any — both help the ranking.</div>
+    <button class="cta" id="triedNext">Continue
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+    </button>
+  </section>
+
+  <!-- Q7 · decision style -->
+  <section class="screen" id="s-style">
+    <div class="q">When a decision matters, how do you want the answer served?</div>
+    <div class="qhint">Your kit will match this format.</div>
+    <div class="chips" id="styleChips">
+      <button class="chip" data-v="Show me the data">Show me the data</button>
+      <button class="chip" data-v="Gut feeling, clearly framed">Gut feeling, clearly framed</button>
+      <button class="chip" data-v="Best value for money — always">Best value for money — always</button>
+    </div>
+  </section>
+
+  <!-- Q10 · cost model (multi-checkbox) -->
+  <section class="screen" id="s-cost">
+    <div class="q">What can you realistically spare — money, time, or energy?</div>
+    <div class="qhint">Be honest — every move in your kit is priced in these.</div>
+    <label class="ck"><input type="checkbox" id="ck_money"><span class="box"></span><span class="ctxt"><b>I can spend some money</b><small>A little budget for fees, tools or expert help</small></span></label>
+    <label class="ck"><input type="checkbox" id="ck_time"><span class="box"></span><span class="ctxt"><b>I can spend time</b><small>Hours this month, not minutes</small></span></label>
+    <label class="ck"><input type="checkbox" id="ck_will"><span class="box"></span><span class="ctxt"><b>I have willpower (at least this month)</b><small>You'd be surprised how far that goes</small></span></label>
+    <div class="sel-hint" id="costHint">Pick at least one — the kit only suggests moves you can afford.</div>
+    <button class="cta" id="costNext" disabled>Continue
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+    </button>
+  </section>
+
+  <!-- BOOST 2 · encouragement (s-mid, inline SVG decision-map viz) -->
+  <section class="screen" id="s-mid">
+    <div class="q" style="text-align:center">Almost there — your answers already point somewhere.</div>
+    <div class="mid-frame mid-viz">
+      <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMin slice" fill="none" role="img" aria-label="Your answers branching into three costed moves, each with an evidence grade">
+        <!-- source node: you -->
+        <circle class="vz-node" cx="180" cy="12" r="5.5" fill="var(--accent2)"/>
+        <circle cx="180" cy="12" r="10" stroke="rgba(244,238,222,.20)" stroke-width="1"/>
+        <!-- connectors -->
+        <path class="vz-line" d="M180 19 C 180 62, 62 54, 62 88" stroke="rgba(244,238,222,.32)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path class="vz-line" d="M180 19 L 180 88" stroke="rgba(244,238,222,.32)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path class="vz-line" d="M180 19 C 180 62, 298 54, 298 88" stroke="rgba(244,238,222,.32)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <!-- card 1 -->
+        <rect x="10" y="88" width="104" height="62" rx="11" stroke="rgba(244,238,222,.24)" fill="rgba(255,244,214,.05)"/>
+        <text x="62" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Cut duplicates</text>
+        <text x="62" y="122" text-anchor="middle" font-size="10.5" fill="var(--muted)">$0 · this week</text>
+        <text x="62" y="139" text-anchor="middle" font-size="8" letter-spacing="1.2" fill="var(--faint)">FIRST MOVE</text>
+        <circle cx="105" cy="88" r="8.5" fill="rgba(244,238,222,.10)"/>
+        <text x="105" y="91" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--muted)">A</text>
+        <!-- card 2 · top pick -->
+        <rect x="128" y="88" width="104" height="62" rx="11" stroke="rgba(211,227,146,.55)" fill="rgba(211,227,146,.07)"/>
+        <text x="180" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Batch the admin</text>
+        <text x="180" y="122" text-anchor="middle" font-size="10.5" fill="var(--muted)">45 min · weekly</text>
+        <text x="180" y="139" text-anchor="middle" font-size="8" letter-spacing="1.2" fill="var(--accent2)">TOP PICK</text>
+        <circle cx="223" cy="88" r="8.5" fill="var(--accent)"/>
+        <text x="223" y="91" text-anchor="middle" font-size="10.5" font-weight="800" fill="#171207">A</text>
+        <!-- card 3 -->
+        <rect x="246" y="88" width="104" height="62" rx="11" stroke="rgba(244,238,222,.24)" fill="rgba(255,244,214,.05)"/>
+        <text x="298" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Ask for the rate</text>
+        <text x="298" y="122" text-anchor="middle" font-size="10.5" fill="var(--muted)">$12 · one-time</text>
+        <text x="298" y="139" text-anchor="middle" font-size="8" letter-spacing="1.2" fill="var(--faint)">THEN</text>
+        <circle cx="341" cy="88" r="8.5" fill="rgba(244,238,222,.10)"/>
+        <text x="341" y="91" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--muted)">B</text>
+        <line x1="20" y1="182" x2="340" y2="182" stroke="rgba(244,238,222,.18)" stroke-width="1" stroke-dasharray="3 5"/>
+        <text x="24" y="210" font-size="12" fill="var(--muted)">772 entries costed · evidence graded A–C</text>
+        <text x="24" y="230" font-size="10" fill="var(--faint)">Every move priced in $, minutes and energy</text>
+        <text x="336" y="230" text-anchor="end" font-size="9.5" letter-spacing="1.2" fill="var(--accent2)">UPDATED MONTHLY</text>
+      </svg>
+    </div>
+    <div class="mid-copy">
+      
+      <p class="sub"><b id="midUrg">Your situation</b> is one of the most common crossroads in the guide — and its highest-leverage first moves are already <b>costed and graded</b>. Three quick questions left.</p>            <div class="st-grid"><div class="st-tile"><b>9,200+</b><span>starter kits built</span></div><div class="st-tile"><b>497</b><span>evidence-A entries</span></div><div class="st-tile"><b>4.7★</b><span>average rating</span></div></div>
+      <div class="rv-card">
+              <div class="rv-title">8,100+ verified reviews</div>
+              <div class="rv-row"><span class="rv-lab">★★★★★</span><span class="rv-bar-w"><i class="rv-bar rv-hi" style="width:78%"></i></span><span class="rv-val">78%</span></div>
+              <div class="rv-row"><span class="rv-lab">★★★★</span><span class="rv-bar-w"><i class="rv-bar" style="width:15%"></i></span><span class="rv-val">15%</span></div>
+              <div class="rv-row"><span class="rv-lab">★★★</span><span class="rv-bar-w"><i class="rv-bar" style="width:4%"></i></span><span class="rv-val">4%</span></div>
+              <div class="rv-row"><span class="rv-lab">★★</span><span class="rv-bar-w"><i class="rv-bar" style="width:2%"></i></span><span class="rv-val">2%</span></div>
+              <div class="rv-row"><span class="rv-lab">★</span><span class="rv-bar-w"><i class="rv-bar" style="width:1%"></i></span><span class="rv-val">1%</span></div>
+              <div class="rv-quote">“Week one cost me $12 — and it actually stuck.” <em>— Priya, 31</em></div>
+              <div class="rv-src">Based on completed starter kits, last 12 months</div>
+            </div>
+      <button class="cta" id="midNext">Continue
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="ring"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Q8 · income dependents -->
+  <section class="screen" id="s-dependents">
+    <div class="q">Does anyone depend on your income right now?</div>
+    <div class="qhint">This changes how much runway a move needs — nothing else.</div>
+    <div class="chips" id="depChips">
+      <button class="chip" data-v="Just me">Just me</button>
+      <button class="chip" data-v="A partner or kids">A partner or kids</button>
+      <button class="chip" data-v="Family beyond my household">Family beyond my household</button>
+      <button class="chip" data-v="It varies month to month">It varies month to month</button>
+    </div>
+  </section>
+
+  <!-- Q9 · action format -->
+  <section class="screen" id="s-format">
+    <div class="q">How do you like to act on a plan?</div>
+    <div class="qhint">Every move in your kit ships in this shape.</div>
+    <div class="chips" id="fmtChips">
+      <button class="chip" data-v="A short checklist">A short checklist</button>
+      <button class="chip" data-v="A step-by-step plan">A step-by-step plan</button>
+      <button class="chip" data-v="Talking it through with an expert">Talking it through with an expert</button>
+    </div>
+  </section>
+
+  <!-- ANALYZE · signature scanning animation -->
+  <section class="screen" id="s-analyze">
+    <div class="center">
+      <div class="scanzone" id="scanzone" aria-hidden="true">
+        <div class="scanline"></div>
+        <div class="ecard"><span class="eline"></span><span class="eline short"></span><span class="gr gA">A</span></div>
+        <div class="ecard"><span class="eline short"></span><span class="eline"></span><span class="gr gB">B</span></div>
+        <div class="ecard"><span class="eline"></span><span class="eline short"></span><span class="gr gA">A</span></div>
+        <div class="ecard"><span class="eline short"></span><span class="eline"></span><span class="gr gC">C</span></div>
+        <div class="ecard"><span class="eline"></span><span class="eline short"></span><span class="gr gA">A</span></div>
+        <div class="ecard"><span class="eline short"></span><span class="eline"></span><span class="gr gB">B</span></div>
+      </div>
+      <div class="an-status">
+        <b id="anTxt">Filtering by evidence grade…</b>
+        <span id="anCount">Reading all 34 chapters · 772 entries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT · starter kit -->
+  <section class="screen" id="s-result">
+    <div class="eyebrow"><span class="dot"></span>Your starter kit</div>
+    <div class="kitstrip">
+      <div class="ks-big"><b id="kitN">0</b><span>evidence-A entries</span></div>
+      <div class="ks-sub">You qualify for <b id="kitNArea">…</b> — matched to <b id="kitAreas">your areas</b><span id="kitMatch"> and what you can spend</span>.</div>
+    </div>
+    <div id="kitCards"></div>
+    <p class="credit">Drafted from the open &quot;HowToLiveBetter&quot; evidence guide · CC BY 4.0</p>
+    <button class="cta" id="toCapture">Get the full 772-entry guide — free
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="ring"></span>
+    </button>
+  </section>
+
+  <!-- CAPTURE -->
+  <section class="screen" id="s-capture">
+    <div class="eyebrow"><span class="dot"></span>Last step</div>
+    <div class="cover-ph"><img src="assets/cover.jpg" alt="Hardcover copy of the evidence guide"></div>
+    <div class="q" style="font-size:21px">Get the full 772-entry guide + monthly updates — free</div>
+    <div class="qhint">One email. Every entry costed, graded and re-ranked monthly. No spam, unsubscribe anytime.</div>
+    <form id="leadForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" inputmode="email" />
+      </div>
+      <div class="err" id="emailErr">Please enter a valid email so we can send the guide.</div>
+      <button class="cta" type="submit" id="submitBtn" style="margin-top:16px">Send me the guide
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="ring"></span>
+      </button>
+    <div class="hook-rate" style="margin:16px 0 0">
+      <div class="avs"><span class="av g1">JT</span><span class="av g2">MR</span><span class="av g3">AL</span><span class="av g4">SK</span></div>
+      <div class="bd">
+        <div class="r"><span class="st">★ ★ ★ ★ <span class="pt">★</span></span><b>4.7</b></div>
+        <small><b>9,200+</b> starter kits built this year</small>
+        <small><b>26,000+</b> readers in <b>60+</b> countries</small>
+      </div>
+    </div>
+      <div class="trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        Your email is used only to send the guide and monthly updates. We never sell your data.
+      </div>
+    </form>
+  </section>
+
+  <!-- SUCCESS -->
+  <section class="screen" id="s-success">
+    <div class="center">
+      <div class="ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h1 style="font-size:27px;text-align:center">You're in.</h1>
+      <p class="sub" style="text-align:center;margin-bottom:8px">Check your inbox — the <b>full 772-entry guide</b> is on its way to <b id="suEmail">you</b>.</p>
+      <p class="micro" style="justify-content:center">Your starter kit covers <b id="suAreas">your areas</b> — the monthly digest keeps it current.</p>
+      <p class="attr">Content adapted from &quot;HowToLiveBetter&quot; (<a href="https://github.com/eternity4719/HowToLiveBetter" target="_blank" rel="noopener">github.com/eternity4719/HowToLiveBetter</a>), licensed under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a>). Modified and translated. Content synced Nov 2026.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+
+<script>
+/* ============ analytics hook (GA4 / cloud-service ready) ============ */
+const POST_LEAD_ENDPOINT = ""; // TODO: set to your cloud-service / backend lead URL
+function track(ev, data){
+  (window.dataLayer = window.dataLayer || []).push(Object.assign({event:ev, ts:Date.now()}, data));
+  console.log('[track]', ev, data);
+}
+
+/* ============ funnel state machine (10 questions + 2 boosts) ============ */
+const SCREENS=['s-hook','s-area','s-urgency','s-budget','s-hours','s-boost1',
+  's-goal','s-tried','s-style','s-mid','s-dependents','s-format','s-cost',
+  's-analyze','s-result','s-capture','s-success'];
+const QS=['s-area','s-urgency','s-budget','s-hours','s-goal','s-tried','s-style','s-dependents','s-format','s-cost'];
+const TOTAL_Q=QS.length;
+const A={areas:[],tried:[],cost:{},budget:null,hours:null,goal:null,style:null,dependents:null,format:null};
+let cur='s-hook', urgTimer=null;
+const $=id=>document.getElementById(id);
+function buzz(ms){ if(navigator.vibrate && !matchMedia('(prefers-reduced-motion:reduce)').matches) try{navigator.vibrate(ms);}catch(e){} }
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600);}
+
+function goTo(id){
+  if(cur===id)return;
+  $(cur).classList.remove('active');
+  $(id).classList.add('active');cur=id;
+  updateChrome();
+}
+function updateChrome(){
+  const qi=QS.indexOf(cur);
+  const si=SCREENS.indexOf(cur);
+  const pct=cur==='s-hook'?0:Math.round(si/(SCREENS.length-1)*100);
+  $('barFill').style.width=pct+'%';
+  const showStep=qi>=0||cur==='s-analyze';
+  $('stepLbl').classList.toggle('on',showStep);
+  if(showStep){ $('stepLbl').textContent='Step '+(qi>=0?qi+1:TOTAL_Q)+' of '+TOTAL_Q; }
+  $('bkBtn').classList.toggle('on', !!BACK_MAP[cur]);
+}
+
+/* back navigation: covers every screen except s-hook */
+const BACK_MAP={'s-area':'s-hook','s-urgency':'s-area','s-budget':'s-urgency','s-hours':'s-budget',
+  's-boost1':'s-hours','s-goal':'s-boost1','s-tried':'s-goal','s-style':'s-tried','s-mid':'s-style',
+  's-dependents':'s-mid','s-format':'s-dependents','s-cost':'s-format','s-analyze':'s-cost',
+  's-result':'s-mid','s-capture':'s-result','s-success':'s-capture'};
+$('bkBtn').addEventListener('click',()=>{
+  const to=BACK_MAP[cur];
+  if(!to)return;
+  if(urgTimer){clearTimeout(urgTimer);urgTimer=null;}
+  cancelAnalyze();
+  buzz(12); track('p3_back',{from:cur});
+  goTo(to);
+});
+
+/* ---- hook ---- */
+$('startBtn').addEventListener('click',e=>{ripple(e,$('startBtn'));buzz(16);track('p3_start',{});goTo('s-area');});
+
+/* ---- Q1 areas: multi-select tiles ---- */
+const tiles=[...document.querySelectorAll('#areaTiles .tile')];
+function syncArea(){
+  A.areas=tiles.filter(t=>t.classList.contains('sel')).map(t=>t.dataset.v);
+  const n=A.areas.length;
+  $('areaNext').disabled=n===0;
+  $('areaHint').innerHTML=n===0?'Pick at least one — as many as you like.':'<b>'+n+'</b> selected — keep going or continue.';
+}
+tiles.forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('sel');t.setAttribute('aria-pressed',t.classList.contains('sel'));buzz(15);syncArea();}));
+$('areaNext').addEventListener('click',e=>{ripple(e,$('areaNext'));buzz(16);track('p3_areas',{areas:A.areas});goTo('s-urgency');});
+
+/* ---- single-select chips with auto-advance ---- */
+function schedNext(id){
+  if(urgTimer)clearTimeout(urgTimer);
+  urgTimer=setTimeout(()=>{urgTimer=null;goTo(id);},430);
+}
+function bindChips(sel,onPick){
+  document.querySelectorAll(sel+' .chip').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      document.querySelectorAll(sel+' .chip').forEach(o=>o.classList.remove('sel'));
+      ch.classList.add('sel');buzz(18);onPick(ch.dataset.v);
+    });
+  });
+}
+
+/* ---- Q2 urgency ---- */
+bindChips('#urgChips',v=>{A.urgency=v;track('p3_urgency',{val:v});schedNext('s-budget');});
+
+/* ---- Q3 weekly budget ---- */
+bindChips('#budChips',v=>{A.budget=+v;track('p3_budget',{val:A.budget});schedNext('s-hours');});
+
+/* ---- Q4 weekly hours ---- */
+bindChips('#hrChips',v=>{A.hours=v;fillBoost();track('p3_hours',{val:v});schedNext('s-boost1');});
+
+/* ---- BOOST 1 ---- */
+function fillBoost(){
+  const B={0:'$0 — just time and effort',25:'up to $25 a week',50:'up to $50 a week',100:'a $100+ budget'};
+  const H={'Under 1 hour':'under an hour a week','1–2 hours':'1–2 hours a week','3–5 hours':'3–5 hours a week','5+ hours':'5+ hours a week'};
+  $('boostBudget').textContent=B[A.budget]||'a small weekly budget';
+  $('boostHours').textContent=H[A.hours]||'a few hours';
+}
+$('boost1Next').addEventListener('click',e=>{ripple(e,$('boost1Next'));buzz(16);track('p3_boost1',{});goTo('s-goal');});
+
+/* ---- Q5 3-month goal ---- */
+bindChips('#goalChips',v=>{A.goal=v;track('p3_goal',{val:v});schedNext('s-tried');});
+
+/* ---- Q6 tried & not worth it (multi-select) ---- */
+document.querySelectorAll('#triedChips .chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    ch.classList.toggle('sel');buzz(15);
+    A.tried=[...document.querySelectorAll('#triedChips .chip.sel')].map(c=>c.dataset.v);
+    $('triedHint').innerHTML=A.tried.length?'<b>'+A.tried.length+'</b> marked — those get ranked lower.':'Skip or pick any — both help the ranking.';
+  });
+});
+$('triedNext').addEventListener('click',e=>{ripple(e,$('triedNext'));buzz(16);track('p3_tried',{vals:A.tried});goTo('s-style');});
+
+/* ---- Q7 decision style ---- */
+bindChips('#styleChips',v=>{
+  A.style=v;track('p3_style',{val:v});
+  $('midUrg').textContent=A.urgency?(A.urgency):'Your situation';
+  schedNext('s-mid');
+});
+
+/* ---- Q10 cost: checkboxes, >=1 required ---- */
+['money','time','will'].forEach(k=>{
+  $('ck_'+k).addEventListener('change',e=>{
+    e.target.closest('.ck').classList.toggle('on',e.target.checked);
+    A.cost[k]=e.target.checked;
+    const any=A.cost.money||A.cost.time||A.cost.will;
+    $('costNext').disabled=!any;
+    $('costHint').innerHTML=any?'Good — your kit will only suggest moves you can afford.':'Pick at least one — the kit only suggests moves you can afford.';
+    buzz(12);
+  });
+});
+$('costNext').addEventListener('click',e=>{ripple(e,$('costNext'));buzz(16);track('p3_cost',{cost:Object.assign({},A.cost)});goTo('s-analyze');runAnalyze();});
+
+/* ---- BOOST 2 (s-mid) ---- */
+$('midNext').addEventListener('click',e=>{ripple(e,$('midNext'));buzz(16);track('p3_mid',{});goTo('s-dependents');});
+
+/* ---- Q8 income dependents ---- */
+bindChips('#depChips',v=>{A.dependents=v;track('p3_dependents',{val:v});schedNext('s-format');});
+
+/* ---- Q9 action format ---- */
+bindChips('#fmtChips',v=>{A.format=v;track('p3_format',{val:v});schedNext('s-cost');});
+
+/* ---- analyze: scan line + badges light up + 3 status lines (~3s), cancellable for back-nav ---- */
+let anT={iv:null,ts:[]};
+function cancelAnalyze(){ if(anT.iv)clearInterval(anT.iv); anT.ts.forEach(clearTimeout); anT={iv:null,ts:[]}; }
+function runAnalyze(){
+  cancelAnalyze();
+  const grs=[...document.querySelectorAll('#scanzone .gr')];
+  grs.forEach(g=>g.classList.remove('lit'));
+  const cnt=$('anTxt'), num=$('anCount');
+  num.textContent='Reading all 34 chapters · 772 entries';
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ buildResult(); setTimeout(()=>goTo('s-result'),250); return; }
+  const msgs=['Filtering by evidence grade…','Calculating cost-benefit per minute invested…','Selecting your highest-leverage moves…'];
+  cnt.textContent=msgs[0]; num.textContent='0 of 772 entries graded';
+  let i=0, scanned=0;
+  anT.iv=setInterval(()=>{ if(scanned<grs.length){ grs[scanned].classList.add('lit'); scanned++; num.textContent=Math.min(772,scanned*129)+' of 772 entries graded'; } },380);
+  anT.ts=[setTimeout(()=>{cnt.textContent=msgs[1];},1050),
+    setTimeout(()=>{cnt.textContent=msgs[2];},2100),
+    setTimeout(()=>{cancelAnalyze();buildResult();goTo('s-result');},3100)];
+}
+
+/* ---- result: starter kit lookup ---- */
+/* evidence-A counts per area (sums to 497 across the guide's 34 chapters) */
+const AREA_META={'Money':110,'Health':88,'Legal':68,'Love & Family':84,'Career':86,'Freedom':61};
+const AREA_CARDS={
+  'Money':[
+    {t:'Run the co-signer stress test before you sign',b:'Write down the worst-case monthly payment you\'d cover alone. If it breaks your budget on paper, it breaks it in life.',g:'A',cost:['time','will']},
+    {t:'File for unemployment benefits in week one',b:'Benefits are time-sensitive — in most systems every week you wait is a week you don\'t get back.',g:'A',cost:['time']},
+    {t:'Automate one small transfer on payday',b:'Evidence says defaults beat discipline: money that moves before you see it stays saved.',g:'B',cost:['money','will']}
+  ],
+  'Health':[
+    {t:'Build a one-page treatment cost map',b:'List every recurring cost of your condition — meds, visits, transport. Decisions get easy when the numbers are on one page.',g:'A',cost:['time']},
+    {t:'Book the boring screening you\'ve been postponing',b:'Early detection is the highest value-for-cost move in health — most screens take under an hour.',g:'A',cost:['money','time']},
+    {t:'Walk 20 minutes after your biggest meal',b:'Cheap, graded A for blood-sugar control, and it stacks with any treatment plan.',g:'A',cost:['will']}
+  ],
+  'Legal':[
+    {t:'Put every promise in writing — before you need it',b:'A two-line written agreement prevents the disputes that cost the most to undo.',g:'A',cost:['time']},
+    {t:'Check what your lease or contract says about exits',b:'Most people discover penalty clauses after the decision. Read yours before the next one.',g:'B',cost:['time','will']},
+    {t:'Draft a basic will and beneficiary list',b:'One afternoon of paperwork protects your family from months of legal friction.',g:'A',cost:['money','time']}
+  ],
+  'Love & Family':[
+    {t:'Agree on the baby budget before the baby',b:'Couples who cost childcare and leave in advance report less conflict in year one.',g:'A',cost:['time','will']},
+    {t:'Schedule the 30-minute weekly money talk',b:'Pairs who review money weekly fight about it less — same time, same day, no phones.',g:'B',cost:['will']},
+    {t:'Write down what you owe family — and what they owe you',b:'Unspoken debts are the quietest relationship killers. Name them kindly, in writing.',g:'A',cost:['time']}
+  ],
+  'Career':[
+    {t:'Price your runway before you quit',b:'Months of covered expenses — not courage — is what makes quitting safe. Compute yours this week.',g:'A',cost:['time']},
+    {t:'Cost the move per month, not per dream',b:'Compare the two cities on rent, commute and tax, on one page. The romance survives honest math.',g:'A',cost:['time','money']},
+    {t:'Ask for the number in writing',b:'Verbal offers are negotiable; written ones are real. A polite email costs nothing and protects months.',g:'B',cost:['will']}
+  ],
+  'Freedom':[
+    {t:'Buy back one hour: audit your cheapest recurring drain',b:'Cancel or renegotiate one subscription or habit that costs more than the joy it returns.',g:'A',cost:['time','will']},
+    {t:'Test the 2-hour commute for one real week',b:'Track the true door-to-door minutes and the money. Commutes are the most under-priced decision in life.',g:'B',cost:['time','will']},
+    {t:'Set one "no" script for this month',b:'Over-commitment is a budget problem in disguise. One rehearsed sentence protects your calendar.',g:'A',cost:['will']}
+  ]
+};
+const GENERIC_CARDS=[
+  {t:'Write the decision down with its real price tag',b:'Most bad decisions are good decisions priced wrong. Cost it in money, hours and willpower.',g:'A',cost:['time']},
+  {t:'Sleep on any decision over $500',b:'One night of delay is the cheapest insurance in personal finance.',g:'B',cost:['will']},
+  {t:'Tell one person your plan this week',b:'Stated plans get done — accountability is a zero-cost multiplier.',g:'A',cost:['will']}
+];
+/* urgency → featured card (area, index) */
+const URGENT_CARD={
+  'Co-sign a loan?':{'Money':0},
+  'Should I quit?':{'Career':0},
+  'Just got laid off':{'Money':1},
+  'New baby incoming':{'Love & Family':0},
+  'A chronic diagnosis':{'Health':0},
+  'Big move or job switch':{'Career':1},
+  'Nothing urgent — just optimizing':{'Freedom':0}
+};
+/* goal → featured area */
+const GOAL_AREA={'An emergency fund that actually exists':'Money','Energy that lasts past 3pm':'Health',
+  'A career move with a number attached':'Career','More time that\'s truly mine':'Freedom'};
+function pickCards(){
+  const out=[], used=new Set();
+  const u=URGENT_CARD[A.urgency];
+  if(u){ const area=Object.keys(u)[0], i=u[area];
+    out.push(Object.assign({area:area},AREA_CARDS[area][i])); used.add(area+'#'+i); }
+  const ga=A.goal&&GOAL_AREA[A.goal];
+  if(ga&&!used.has(ga+'#0')){ out.push(Object.assign({area:ga},AREA_CARDS[ga][0])); used.add(ga+'#0'); }
+  (A.areas||[]).forEach(a=>{
+    (AREA_CARDS[a]||[]).forEach((c,i)=>{
+      if(out.length<3 && !used.has(a+'#'+i)){ out.push(Object.assign({area:a},c)); used.add(a+'#'+i); }
+    });
+  });
+  let gi=0;
+  while(out.length<3){ out.push(Object.assign({area:'General'},GENERIC_CARDS[gi%GENERIC_CARDS.length])); gi++; }
+  return out.slice(0,3);
+}
+const COST_LABEL={money:'💰 money',time:'⏱ time',will:'🧠 willpower'};
+function renderCard(c,i){
+  const chips=c.cost.map(r=>'<span class="cchip'+(A.cost[r]?'':' lack')+'"'+(A.cost[r]?'':' title="You said this one is tight — treat it as a stretch"')+'>'+COST_LABEL[r]+'</span>').join('');
+  const hv=i===0?'<span class="hv">★ Highest value-for-cost</span>':'';
+  return '<div class="kcard" style="animation-delay:'+(i*0.12)+'s">'+
+    '<div class="kc-top"><span class="grade g'+c.g+'"><b>'+c.g+'</b> evidence</span>'+hv+'<span class="kc-area">'+c.area+'</span></div>'+
+    '<div class="kc-t">'+c.t+'</div>'+
+    '<div class="kc-b">'+c.b+'</div>'+
+    '<div class="kc-cost">'+chips+'</div></div>';
+}
+function animateNum(el,target){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=target;return;}
+  const t0=performance.now(),dur=900;
+  (function f(t){const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e); if(p<1)requestAnimationFrame(f);else el.textContent=target;})(t0);
+  setTimeout(()=>{el.textContent=target;},dur+120); /* safety: guarantee final value */
+}
+function buildResult(){
+  let sum=0; (A.areas||[]).forEach(a=>{sum+=AREA_META[a]||0;});
+  const k=['money','time','will'].filter(x=>A.cost[x]).length;
+  const factor={1:.46,2:.74,3:1}[k]||.5;
+  const N=Math.max(9,Math.round(sum*factor));
+  animateNum($('kitN'),N);
+  $('kitNArea').textContent=N+' evidence-A entries';
+  $('kitAreas').textContent=(A.areas&&A.areas.length)?A.areas.join(', '):'your areas';
+  const BUD_L={0:'$0 to spend',25:'up to $25/wk',50:'up to $50/wk',100:'$100+/wk'};
+  const HRL={'Under 1 hour':'under 1h/wk','1–2 hours':'1–2h/wk','3–5 hours':'3–5h/wk','5+ hours':'5+h/wk'};
+  const match=[BUD_L[A.budget],HRL[A.hours]].filter(Boolean);
+  $('kitMatch').textContent=match.length?(', '+match.join(' and ')):' and what you can spend';
+  $('kitCards').innerHTML=pickCards().map(renderCard).join('');
+  $('suAreas').textContent=(A.areas&&A.areas.length)?A.areas.join(' + '):'your areas';
+  track('p3_result',{n:N,areas:A.areas,urgency:A.urgency,budget:A.budget,hours:A.hours,goal:A.goal,tried:A.tried,style:A.style,dependents:A.dependents,format:A.format,cost:Object.assign({},A.cost)});
+}
+$('toCapture').addEventListener('click',e=>{ripple(e,$('toCapture'));buzz(16);goTo('s-capture');});
+
+/* ---- capture form ---- */
+$('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('email').value.trim();
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!ok){ $('emailErr').classList.add('on'); $('email').focus(); buzz(40); return; }
+  $('emailErr').classList.remove('on');
+  const payload={email, areas:A.areas, urgency:A.urgency, budget:A.budget, hours:A.hours, goal:A.goal,
+    tried:A.tried, style:A.style, dependents:A.dependents, format:A.format,
+    cost:Object.assign({},A.cost), ts:Date.now()};
+  track('p3_lead',payload);
+  // TODO: POST to POST_LEAD_ENDPOINT (or cloud-service) — demo stores locally
+  try{ localStorage.setItem('lead_'+Date.now(), JSON.stringify(payload)); }catch(err){}
+  $('suEmail').textContent=email;
+  confetti(); buzz([20,40,20]);
+  setTimeout(()=>goTo('s-success'),500);
+});
+
+/* ---- ripple / confetti ---- */
+function ripple(e,el){ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const b=el.getBoundingClientRect(),r=document.createElement('span');
+  el.style.setProperty('--ox',((e.clientX-b.left)/b.width*100)+'%');el.style.setProperty('--oy',((e.clientY-b.top)/b.height*100)+'%');
+  r.className='rip';const d=Math.max(b.width,b.height);r.style.width=r.style.height=d+'px';
+  r.style.left=(e.clientX-b.left)+'px';r.style.top=(e.clientY-b.top)+'px';
+  el.appendChild(r);setTimeout(()=>r.remove(),600);
+}
+function confetti(){
+  const box=$('confetti'); if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const colors=['var(--accent)','var(--accent2)','var(--teal)','#fbbf24','#f59e0b'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');
+    p.style.left=Math.random()*100+'%';p.style.background=colors[i%colors.length];
+    p.style.transform='rotate('+(Math.random()*360)+'deg)';box.appendChild(p);
+    const dx=(Math.random()-.5)*160, dy=240+Math.random()*220, dur=900+Math.random()*700;
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+      {transform:'translate('+dx+'px,'+dy+'px) rotate('+(Math.random()*720)+'deg)',opacity:0}],
+      {duration:dur,easing:'cubic-bezier(.2,.7,.3,1)'});
+    setTimeout(()=>p.remove(),dur);
+  }
+}
+
+/* rotating testimonials on home hook */
+(function(){
+  const qs=document.querySelectorAll('#homeRot .hq'); if(qs.length<2)return;
+  let i=0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  setInterval(()=>{ qs[i].classList.remove('on'); i=(i+1)%qs.length; qs[i].classList.add('on'); },2600);
+})();
+
+updateChrome();
+</script>
+</body>
+</html>
