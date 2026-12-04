@@ -484,6 +484,99 @@
 }
 
 </style>
+<!-- Meta Pixel + CAPI tracking (managed) -->
+<script>
+(function(){
+  var PRODUCT='p3';
+  var PIXEL_ID='1694538435600371';
+  var CONTENT_NAME='Worth It';
+  var CAPI_ENDPOINT='https://octopustimes-capi.octopustimes.workers.dev/capi';
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+
+  var seen=Object.create(null);
+  function eid(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'e-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  }
+  function cookie(name){
+    try{
+      var m=document.cookie.match(new RegExp('(^|;\\s*)'+name+'=([^;]*)'));
+      return m?decodeURIComponent(m[2]):'';
+    }catch(e){return '';}
+  }
+  function capi(name,id,email,params){
+    try{
+      var body={
+        product:PRODUCT,event_name:name,event_id:id,
+        event_time:Math.floor(Date.now()/1000),
+        event_source_url:location.href,
+        fbp:cookie('_fbp'),fbc:cookie('_fbc'),
+        custom_data:params||{}
+      };
+      if(email)body.email=email;
+      fetch(CAPI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  function standard(name,params,email){
+    var id=eid();
+    try{fbq('track',name,params||{},{eventID:id});}catch(e){}
+    capi(name,id,email,params);
+  }
+  function custom(name,params){
+    try{fbq('trackCustom',name,params||{});}catch(e){}
+  }
+  function step(sectionId){
+    if(!sectionId||seen[sectionId])return;
+    seen[sectionId]=1;
+    var slug=sectionId.replace(/^s-/,'').replace(/-/g,'_');
+    custom(PRODUCT.toUpperCase()+'_Step_'+slug,{step:sectionId});
+  }
+  function activeSection(){
+    var el=document.querySelector('section.screen.active');
+    return el?el.id:'';
+  }
+  function init(){
+    var first=activeSection();
+    if(first){
+      step(first);
+      standard('ViewContent',{content_name:CONTENT_NAME,content_category:'onboarding'});
+    }
+    var mo=new MutationObserver(function(muts){
+      var hit=false;
+      for(var i=0;i<muts.length;i++){
+        if(muts[i].target.matches&&muts[i].target.matches('section.screen')){hit=true;break;}
+      }
+      if(hit)step(activeSection());
+    });
+    mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+
+    document.addEventListener('focusin',function(ev){
+      if(ev.target&&ev.target.id==='email'&&!seen.__formStart){
+        seen.__formStart=1;custom(PRODUCT.toUpperCase()+'_FormStart');
+      }
+    },true);
+
+    document.addEventListener('submit',function(ev){
+      var f=ev.target;
+      if(!f||f.id!=='leadForm')return;
+      var el=document.getElementById('email');
+      var email=el?String(el.value||'').trim():'';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        custom(PRODUCT.toUpperCase()+'_FormInvalid');return;
+      }
+      standard('Lead',{content_name:CONTENT_NAME},email);
+    },true);
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1694538435600371&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel + CAPI tracking -->
 </head>
 <body>
 <div class="phone" id="phone">
